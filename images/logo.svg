@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="two cafe">
+  <defs>
+    <linearGradient id="twoBlue" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#0a2d86"/>
+      <stop offset=".35" stop-color="#0f4bb8"/>
+      <stop offset=".62" stop-color="#2f8fe6"/>
+      <stop offset=".82" stop-color="#1560cf"/>
+      <stop offset="1" stop-color="#0b3399"/>
+    </linearGradient>
+    <linearGradient id="twoBlueLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a9ff0"/>
+      <stop offset="1" stop-color="#0c3aa3"/>
+    </linearGradient>
+    <filter id="twoRough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.085" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="twoSoft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <clipPath id="twoDisc"><circle cx="120" cy="120" r="112"/></clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="117" fill="#ffffff"/>
+  <g clip-path="url(#twoDisc)" fill="none" stroke-linecap="round">
+    <circle cx="120" cy="120" r="106" stroke="#8fccf4" stroke-width="3.4" stroke-dasharray="92 24 52 24 110 22 48 26"/>
+    <circle cx="120" cy="120" r="94" stroke="#6fbcee" stroke-width="7.5" stroke-dasharray="44 32 86 26 36 30 110 28" stroke-dashoffset="30" opacity=".9"/>
+    <circle cx="120" cy="120" r="80" stroke="#a6d9f8" stroke-width="4.2" stroke-dasharray="66 34 40 30 78 34 50 30" stroke-dashoffset="75"/>
+    <circle cx="120" cy="120" r="106" stroke="#c7e6fa" stroke-width="1.4" opacity=".8"/>
+  </g>
+
+  <g filter="url(#twoRough)" fill="none" stroke="url(#twoBlue)" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="5">
+    <path d="M80 108 C81 72 104 52 137 55 C165 58 178 82 169 107 C158 137 122 152 78 180 L184 178" stroke-width="19"/>
+  </g>
+  <g filter="url(#twoSoft)" fill="none" stroke="url(#twoBlueLight)" stroke-linecap="round" opacity=".55">
+    <path d="M90 100 C92 74 110 60 135 61 C156 62 168 80 162 100" stroke-width="7"/>
+    <path d="M108 174 L176 171" stroke-width="7" opacity=".6"/>
+  </g>
+  <g filter="url(#twoRough)" fill="none" stroke="#0a2d86" stroke-linecap="round" opacity=".5">
+    <path d="M76 182 C110 177 148 179 186 178" stroke-width="4"/>
+    <path d="M83 97 C85 71 101 57 123 53" stroke-width="3"/>
+    <path d="M75 118 C77 111 79 106 82 101" stroke-width="4"/>
+  </g>
+</svg>

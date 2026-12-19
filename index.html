@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>two cafe | کافه دو</title>
+<meta name="description" content="کافه دو یک کافه‌ی اسپشیالیتی کوچک در شیراز است. دانه را خودمان انتخاب می‌کنیم و هر هفته، تازه برشت می‌کنیم.">
+<meta name="theme-color" content="#c8c2c0">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- نشان کافه؛ روی برچسب بسته‌ها هم از همین استفاده می‌شود -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="two-mark" viewBox="0 0 240 240">
+    <defs>
+      <linearGradient id="bmBlue" x1="0.15" y1="0.1" x2="0.85" y2="0.95"><stop offset="0" stop-color="#0a2d86"/><stop offset=".35" stop-color="#0f4bb8"/><stop offset=".62" stop-color="#2f8fe6"/><stop offset=".82" stop-color="#1560cf"/><stop offset="1" stop-color="#0b3399"/></linearGradient>
+      <linearGradient id="bmLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9ff0"/><stop offset="1" stop-color="#0c3aa3"/></linearGradient>
+      <filter id="bmRough" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.045 0.085" numOctaves="2" seed="11" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="bmSoft" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.1"/></filter>
+      <clipPath id="bmDisc"><circle cx="120" cy="120" r="112"/></clipPath>
+    </defs>
+    <circle cx="120" cy="120" r="117" fill="#ffffff"/>
+    <g clip-path="url(#bmDisc)" fill="none" stroke-linecap="round">
+      <circle cx="120" cy="120" r="106" stroke="#8fccf4" stroke-width="3.4" stroke-dasharray="92 24 52 24 110 22 48 26"/>
+      <circle cx="120" cy="120" r="94" stroke="#6fbcee" stroke-width="7.5" stroke-dasharray="44 32 86 26 36 30 110 28" stroke-dashoffset="30" opacity=".9"/>
+      <circle cx="120" cy="120" r="80" stroke="#a6d9f8" stroke-width="4.2" stroke-dasharray="66 34 40 30 78 34 50 30" stroke-dashoffset="75"/>
+      <circle cx="120" cy="120" r="106" stroke="#c7e6fa" stroke-width="1.4" opacity=".8"/>
+    </g>
+    <g filter="url(#bmRough)" fill="none" stroke="url(#bmBlue)" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="5"><path d="M80 108 C81 72 104 52 137 55 C165 58 178 82 169 107 C158 137 122 152 78 180 L184 178" stroke-width="19"/></g>
+    <g filter="url(#bmSoft)" fill="none" stroke="url(#bmLight)" stroke-linecap="round" opacity=".55"><path d="M90 100 C92 74 110 60 135 61 C156 62 168 80 162 100" stroke-width="7"/><path d="M108 174 L176 171" stroke-width="7" opacity=".6"/></g>
+    <g filter="url(#bmRough)" fill="none" stroke="#0a2d86" stroke-linecap="round" opacity=".5"><path d="M76 182 C110 177 148 179 186 178" stroke-width="4"/><path d="M83 97 C85 71 101 57 123 53" stroke-width="3"/><path d="M75 118 C77 111 79 106 82 101" stroke-width="4"/></g>
+  </symbol>
+</svg>
+
+<div class="loader" id="loader" role="status">
+  <p class="loader-brand"><img src="images/logo.svg" alt="" width="76" height="76"><span data-t="brand">two</span></p>
+  <div class="loader-line"><i id="loader-bar"></i></div>
+</div>
+<noscript><p class="noscript">برای دیدن این سایت، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
+
+<a class="skip" href="#products" data-go="products" data-t="labels.skip"></a>
+
+<header class="header" id="header">
+  <a class="brand" href="#top" data-go="top"><img src="images/logo.svg" alt="" width="38" height="38"><span data-t="brand"></span></a>
+  <nav class="nav" id="nav"></nav>
+  <div class="header-end">
+    <button class="pill pill-dark cart-open" type="button" data-cart-open aria-haspopup="dialog" aria-controls="cart">
+      <span data-t="cart.name"></span><span aria-hidden="true">·</span><span class="cart-count" data-cart-count>۰</span>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" inert><nav id="menu-nav"></nav><div class="menu-foot"><p data-t="city"></p><p data-t="hours"></p><p data-t="address"></p></div></div>
+
+<main id="top" tabindex="-1">
+
+  <section class="scene" id="scene">
+    <div class="stage" id="stage">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+
+      <div class="moment" data-moment="0">
+        <p class="label" data-t="moments.0.label"></p>
+        <h1 class="title" data-title="moments.0.title"></h1>
+        <p class="text" data-t="moments.0.text"></p>
+        <div class="actions">
+          <a class="pill pill-dark" href="#products" data-go="products" data-t="moments.0.primary"></a>
+          <a class="pill pill-line" href="#story" data-go="story" data-t="moments.0.secondary"></a>
+        </div>
+      </div>
+
+      <div class="moment" data-moment="1">
+        <p class="label" data-t="moments.1.label"></p>
+        <h2 class="title" data-title="moments.1.title"></h2>
+        <p class="text" data-t="moments.1.text"></p>
+        <div class="chips" id="grinds" role="radiogroup"></div>
+      </div>
+      <div class="aside" data-aside="1">
+        <div class="glass" aria-live="polite">
+          <span data-t="moments.1.cardTitle"></span>
+          <strong id="grind-degree"></strong>
+          <div class="grain" id="grain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="moment" data-moment="2">
+        <p class="label" data-t="moments.2.label"></p>
+        <h2 class="title" data-title="moments.2.title"></h2>
+        <p class="text" data-t="moments.2.text"></p>
+        <dl class="numbers" id="numbers"></dl>
+      </div>
+
+      <div class="moment" data-moment="3">
+        <p class="label" data-t="moments.3.label"></p>
+        <h2 class="title" data-title="moments.3.title"></h2>
+        <p class="text" data-t="moments.3.text"></p>
+      </div>
+
+      <div class="moment" data-moment="4">
+        <p class="label" data-t="moments.4.label"></p>
+        <h2 class="title" data-title="moments.4.title"></h2>
+        <div class="actions">
+          <a class="pill pill-dark" href="#products" data-go="products" data-t="moments.4.primary"></a>
+          <a class="pill pill-line" href="#plan" data-go="plan" data-t="moments.4.secondary"></a>
+        </div>
+      </div>
+      <div class="aside aside-two" data-aside="4" id="taste"></div>
+
+      <div class="ticks" id="ticks"></div>
+
+      <div class="hint" id="hint" aria-hidden="true"><svg width="18" height="28" viewBox="0 0 18 28" fill="none" stroke="currentColor" stroke-width="1.3"><rect x=".7" y=".7" width="16.6" height="26.6" rx="8.3"/><path class="wheel" d="M9 7v5" stroke-linecap="round"/></svg><span data-t="scrollHint"></span></div>
+    </div>
+  </section>
+
+  <section class="shop sec" id="products" tabindex="-1">
+    <div class="sec-head reveal">
+      <div><p class="label" data-t="shop.label"></p><h2 class="title big" data-title="shop.title"></h2></div>
+      <p class="sec-text" data-t="shop.text"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="finder sec" id="finder" tabindex="-1">
+    <div class="finder-in reveal">
+      <div class="finder-ask">
+        <p class="label" data-t="finder.label"></p>
+        <h2 class="title big" data-title="finder.title"></h2>
+        <p class="sec-text" data-t="finder.text"></p>
+        <fieldset><legend data-t="finder.askGrind"></legend><div class="chips" id="find-grind"></div></fieldset>
+        <fieldset><legend data-t="finder.askTaste"></legend><div class="chips" id="find-taste"></div></fieldset>
+      </div>
+      <div class="finder-out" id="find-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="why sec" id="why" tabindex="-1">
+    <div class="sec-head reveal">
+      <div><p class="label" data-t="why.label"></p><h2 class="title big" data-title="why.title"></h2></div>
+      <p class="sec-text" data-t="why.text"></p>
+    </div>
+    <div class="bento">
+      <article class="tile t-beans reveal"><img src="images/beans.webp" width="1040" height="780" alt="" loading="lazy"><div><h3 data-t="why.beans.title"></h3><p data-t="why.beans.text"></p></div></article>
+      <article class="tile t-grind reveal" style="--d:.1s"><img src="images/grind.webp" width="1100" height="1320" alt="" loading="lazy"><div><h3 data-t="why.grind.title"></h3><p data-t="why.grind.text"></p></div></article>
+      <article class="tile t-week reveal"><div><h3 data-t="why.week.title"></h3><p data-t="why.week.text"></p></div><div class="week" id="week" aria-hidden="true"></div></article>
+      <article class="tile t-small reveal" style="--d:.1s"><svg viewBox="0 0 120 70" aria-hidden="true" id="small-beans"></svg><div><h3 data-t="why.small.title"></h3><p data-t="why.small.text"></p></div></article>
+    </div>
+  </section>
+
+  <section class="guide sec" id="guide" tabindex="-1">
+    <div class="sec-head reveal">
+      <div><p class="label" data-t="guide.label"></p><h2 class="title big" data-title="guide.title"></h2></div>
+      <p class="sec-text" data-t="guide.text"></p>
+    </div>
+    <div class="guide-in reveal">
+      <div class="guide-pic"><img src="images/pour.webp" width="1200" height="1200" alt="" loading="lazy"></div>
+      <div class="guide-box">
+        <div class="guide-top">
+          <div class="chips" id="guide-tabs"></div>
+          <div class="cups"><span data-t="guide.cups"></span><div class="qty"><button type="button" id="cups-more">+</button><output id="cups-n"></output><button type="button" id="cups-less">−</button></div></div>
+        </div>
+        <div id="guide-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan sec" id="plan" tabindex="-1">
+    <div class="plan-in reveal">
+      <div class="plan-say">
+        <p class="label" data-t="plan.label"></p>
+        <h2 class="title big" data-t="plan.title"></h2>
+        <p class="plan-text" data-t="plan.text"></p>
+        <ul id="plan-points"></ul>
+        <div class="plan-buy">
+          <p class="plan-price" id="plan-price"></p>
+          <button class="pill pill-cream" type="button" id="plan-add" data-t="plan.button"></button>
+        </div>
+      </div>
+      <div class="plan-pic"><img src="images/latte.webp" width="1400" height="867" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="story sec" id="story" tabindex="-1">
+    <div class="story-pic reveal"><img src="images/drip.webp" width="1200" height="1200" alt="" loading="lazy"></div>
+    <div class="story-say reveal" style="--d:.1s">
+      <p class="label" data-t="story.title"></p>
+      <h2 class="title big" data-title="story.head"></h2>
+      <p class="story-text" data-t="story.text"></p>
+      <p class="story-more" data-t="story.more"></p>
+      <a class="pill pill-line" href="#products" data-go="products" data-t="story.button"></a>
+    </div>
+  </section>
+
+  <section class="faq sec" id="faq" tabindex="-1">
+    <div class="faq-head reveal">
+      <p class="label" data-t="faq.label"></p>
+      <h2 class="title big" data-title="faq.title"></h2>
+      <p class="sec-text"><span data-t="faq.text"></span> <a class="mail" dir="ltr" data-mail></a></p>
+    </div>
+    <div class="faq-list reveal" id="faq-list" style="--d:.1s"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-call reveal">
+    <h2 class="title big" data-title="footer.call"></h2>
+    <a class="pill pill-cream" href="#products" data-go="products" data-t="footer.callButton"></a>
+  </div>
+  <div class="foot-cols">
+    <div class="foot-brand"><p class="brand"><img src="images/logo.svg" alt="" width="46" height="46"><span data-t="brand"></span></p><p data-t="footer.about"></p></div>
+    <nav aria-labelledby="f1"><h3 id="f1" data-t="footer.shop"></h3><div id="footer-shop"></div></nav>
+    <nav aria-labelledby="f2"><h3 id="f2" data-t="footer.pages"></h3><div id="footer-nav"></div></nav>
+    <div><h3 data-t="footer.contact"></h3><div id="foot-contact"><span data-t="city"></span><span data-t="address"></span><span data-t="hours"></span><a dir="ltr" data-mail></a></div></div>
+  </div>
+  <div class="foot-last">
+    <small id="copyright"></small>
+    <a class="top-link" href="#top" data-go="top"><span data-t="backToTop"></span> ↑</a>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" inert>
+  <div class="cart-head">
+    <h2 id="cart-title" data-t="cart.name"></h2>
+    <button class="x" type="button" id="cart-close"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot"></div>
+</aside>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="js/scene-data.js"></script>
+<script src="js/bag.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/app.js"></script>
+<script src="js/scene.js"></script>
+</body>
+</html>
